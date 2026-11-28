@@ -100,10 +100,11 @@ const tel = deKaren.telefono;
 const dup = (await cristian.json(`/api/leads/duplicados?telefono=${encodeURIComponent(tel)}`)).body.duplicados;
 ok(!dup.some((d) => d.id === deKaren.id), "la búsqueda de duplicados no le revela leads de otra asesora");
 
-// ---- Reportes: toda la sucursal (como el gerente) ----
+// ---- Reportes: las tarjetas son solo suyas; la tabla por asesor, día, embudo y canal son de toda la sucursal (más en verify-asesor-vista.mjs) ----
 const rP = (await cristian.json("/api/reports")).body;
 const rG = (await gTli.json("/api/reports")).body;
-ok(rP.metrics.totalLeads === rG.metrics.totalLeads && rP.metrics.totalLeads === todosTli.length, `Reportes: ve los de toda TLI (${rP.metrics.totalLeads})`);
+ok(rP.metricasPropias === true && rP.metrics.totalLeads === listaCristian.length && rG.metrics.totalLeads === todosTli.length, `Reportes: las tarjetas son solo suyas (${rP.metrics.totalLeads}); el gerente ve las de toda TLI (${rG.metrics.totalLeads})`);
+ok(JSON.stringify(rP.porAsesor) === JSON.stringify(rG.porAsesor), "Reportes: la tabla de desempeño por asesor es la de toda TLI");
 ok(rP.porSucursal.length === 0, "Reportes: sin tabla de otras sucursales");
 
 // ---- Inicio ----

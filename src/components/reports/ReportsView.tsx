@@ -29,6 +29,7 @@ type ReportData = {
   metrics: Metrics;
   comparativo: { desde: string; hasta: string; metrics: Metrics } | null;
   parcial: boolean;
+  metricasPropias?: boolean; // asesor: las tarjetas son solo suyas; lo demás es de toda su sucursal
   porCanal: CanalRow[];
   porSucursal: SucursalRow[];
   porAsesor: { asesor: string; sucursal: Sucursal; leads: number; ventas: number; monto: number; conversion: number; aVenta: number }[];
@@ -106,6 +107,7 @@ export function ReportsView({ role }: { role: Role }) {
             </p>
           )}
 
+          {data.metricasPropias && <h2 className="-mb-3 text-sm font-semibold text-slate-700">Tus resultados</h2>}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <MetricCard label="Leads totales" value={String(m.totalLeads)} hint="por fecha de ingreso" delta={d("totalLeads")} />
             <MetricCard label="Leads en proceso" value={String(m.leadsEnProceso)} delta={d("leadsEnProceso")} />
@@ -127,6 +129,7 @@ export function ReportsView({ role }: { role: Role }) {
             <MetricCard label="Sin seguimiento a tiempo" value={String(m.sinSeguimientoATiempo)} delta={d("sinSeguimientoATiempo", { menosEsMejor: true })} />
           </div>
 
+          {data.metricasPropias && <p className="-mb-3 text-xs text-slate-500">Lo que sigue son los resultados de toda tu sucursal.</p>}
           <section className="min-w-0 rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
             <h2 className="mb-3 text-sm font-semibold text-slate-700">
               Leads y ventas {data.tendencia.granularidad === "dia" ? "por día" : data.tendencia.granularidad === "semana" ? "por semana" : "por mes"}

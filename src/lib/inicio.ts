@@ -35,7 +35,8 @@ type PorSucursal = { sucursal: Sucursal; total: number; atrasados: number };
  */
 export async function getInicio(user: U) {
   const scope = user.role === "coord" ? null : user.sucursal; // gerente y asesor: su sucursal
-  const miAsesor = user.role === "asesor" ? user.asesor || "__sin_asesor__" : null; // el asesor solo ve SUS leads y su propio desempeño
+  const esAsesor = user.role === "asesor";
+  const miAsesor = esAsesor ? user.asesor || "__sin_asesor__" : null; // el asesor solo ve SUS leads y su propio desempeño
   const sucWhere = { ...(scope ? { sucursal: scope } : {}), ...(miAsesor !== null ? { asesor: miAsesor } : {}) };
   const hoy = mexicoTodayAsUTCDate();
   const manana = new Date(hoy.getTime() + DAY);
@@ -69,7 +70,8 @@ export async function getInicio(user: U) {
   // ---- Sin atender: leads en "Nuevo" ingresados este mes ----
   const nuevosRows = await prisma.lead.findMany({
     where: { ...sucWhere, estado: "NUEVO", fecha: delMes },
-    orderBy: { createdAt: "asc" },
+    // Coordinación y gerente: los más viejos primero (los más urgentes). Asesor: los más recientes primero.
+    orderBy: [{ createdAt: esAsesor ? "desc" : "asc" }, { id: esAsesor ? "desc" : "asc" }],
     take: 1000,
     select: { id: true, nombre: true, telefono: true, interes: true, sucursal: true, estado: true, createdAt: true, proximoSeguimiento: true },
   });
@@ -87,7 +89,7 @@ export async function getInicio(user: U) {
   };
 
   // ---- Seguimientos de hoy o vencidos (leads ya contactados, ingresados este mes): los mismos que cuenta la campana ----
-  const seguimientos = await getSeguimientos(scope, 6, miAsesor);
+  const seguimientos = await getSeguimientos(scope, 6, miAsesor, esAsesor);
 
   // ---- Ventas cerradas este mes (las más recientes) ----
   const ventasRows = await prisma.lead.findMany({

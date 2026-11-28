@@ -18,8 +18,10 @@ export type SeguimientoItem = {
  * Seguimientos de hoy o vencidos de leads ya contactados (Contactado, Cotización… no Nuevo: esos ya cuentan como
  * "sin atender"), ingresados este mes. Los usan Inicio y la campana, para que sus números coincidan.
  * `scope`: sucursal del gerente (null = todas, para Coordinación).
+ * `recientePrimero`: de la fecha de seguimiento más reciente (hoy) a la más vieja (vencidos de días atrás); por omisión, al revés
+ * (primero lo más vencido, que es lo más urgente). Lo usa Inicio del asesor.
  */
-export async function getSeguimientos(scope: Sucursal | null, take = 6, asesor: string | null = null) {
+export async function getSeguimientos(scope: Sucursal | null, take = 6, asesor: string | null = null, recientePrimero = false) {
   const hoy = mexicoTodayAsUTCDate();
   const manana = new Date(hoy.getTime() + DAY);
   const mesInicio = new Date(Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), 1));
@@ -32,7 +34,9 @@ export async function getSeguimientos(scope: Sucursal | null, take = 6, asesor: 
   };
   const rows = await prisma.lead.findMany({
     where,
-    orderBy: { proximoSeguimiento: "asc" },
+    orderBy: recientePrimero
+      ? [{ proximoSeguimiento: "desc" as const }, { createdAt: "desc" as const }, { id: "desc" as const }]
+      : [{ proximoSeguimiento: "asc" as const }, { createdAt: "asc" as const }, { id: "asc" as const }],
     take: 2000,
     select: { id: true, nombre: true, estado: true, sucursal: true, asesor: true, proximoSeguimiento: true },
   });

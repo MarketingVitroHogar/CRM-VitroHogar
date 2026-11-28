@@ -18,5 +18,12 @@ export async function GET(req: NextRequest) {
 
   const report = await getReport(range, scopeSucursal);
 
-  return NextResponse.json(report);
+  // El asesor ve SUS números en las tarjetas de arriba (y su comparación con el periodo anterior); el desempeño por asesor,
+  // leads y ventas por día, embudo y leads por canal siguen siendo los de toda su sucursal.
+  if (session.user.role === "asesor") {
+    const propio = await getReport(range, scopeSucursal, session.user.asesor || "__sin_asesor__");
+    return NextResponse.json({ ...report, metrics: propio.metrics, comparativo: propio.comparativo, parcial: propio.parcial, metricasPropias: true });
+  }
+
+  return NextResponse.json({ ...report, metricasPropias: false });
 }
