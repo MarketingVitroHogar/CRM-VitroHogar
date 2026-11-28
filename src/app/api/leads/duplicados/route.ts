@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
       ...(excluir ? { id: { not: excluir } } : {}),
       ...leadScopeWhere(session.user), // gerente: su sucursal; asesor: solo sus leads
     },
-    orderBy: { fecha: "desc" },
+    orderBy: [{ fecha: "desc" }, { createdAt: "desc" }, { id: "desc" }],
     take: 200,
     select: { id: true, nombre: true, telefono: true, sucursal: true, estado: true, fecha: true },
   });

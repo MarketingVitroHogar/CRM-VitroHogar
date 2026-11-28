@@ -93,13 +93,15 @@ export async function GET(req: NextRequest) {
       select: { id: true, nombre: true, telefono: true, interes: true, asesor: true, folioCotizacion: true, folioFactura: true },
     });
     const ids = searchLeadIds(candidates, q);
-    const leads = ids.length ? await prisma.lead.findMany({ where: { id: { in: ids } }, orderBy: [{ fecha: orden }, { createdAt: orden }] }) : [];
+    const leads = ids.length ? await prisma.lead.findMany({ where: { id: { in: ids } }, orderBy: [{ fecha: orden }, { createdAt: orden }, { id: orden }] }) : [];
     return NextResponse.json({ leads, count: leads.length });
   }
 
   const leads = await prisma.lead.findMany({
     where,
-    orderBy: { fecha: orden },
+    // `fecha` es solo la fecha (sin hora): los leads del mismo día empatan. Se desempata por el momento en que se agregaron
+    // (createdAt) y, si aun así empatan (carga masiva), por id, para que el orden sea siempre el mismo.
+    orderBy: [{ fecha: orden }, { createdAt: orden }, { id: orden }],
   });
 
   return NextResponse.json({ leads, count: leads.length });
