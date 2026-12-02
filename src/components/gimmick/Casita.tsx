@@ -12,7 +12,7 @@ import type { Temporada } from "@/lib/temporada";
  * clics, los lectores la ignoran y se queda quieta si el equipo pide "reducir movimiento".
  */
 const POSES = {
-  saludo: { w: 412, h: 432 },
+  saludo: { w: 424, h: 432 },
   celebra: { w: 442, h: 436 },
   contenta: { w: 326, h: 485 },
 } as const;
