@@ -5,6 +5,7 @@ import { SUCURSAL_LABELS } from "@/lib/catalogs";
 import { NavBar } from "@/components/ui/NavBar";
 import { AccountSecurity } from "@/components/account/AccountSecurity";
 import { AsesoresProvider } from "@/components/AsesoresProvider";
+import { Nieve } from "@/components/navidad/Navidad";
 import { getRoster } from "@/lib/asesores";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -23,6 +24,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   return (
     <AsesoresProvider roster={roster}>
     <div className="flex min-h-screen flex-col bg-slate-50">
+      <Nieve suave />
       <NavBar role={role} username={username} nombre={role === "asesor" && asesor ? asesor : undefined} subtitle={subtitle} passwordChanged={passwordChanged} />
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">{children}</main>
       <AccountSecurity passwordChanged={passwordChanged} role={role} username={username} sucursal={sucursal} />

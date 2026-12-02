@@ -56,21 +56,26 @@ export function LucesNavidad({ className }: { className?: string }) {
   );
 }
 
-/** Nieve suave que cae detrás del contenido (solo se usa en la pantalla de inicio de sesión). */
-export function Nieve() {
+/**
+ * Nieve suave. En el inicio de sesión cae detrás de la tarjeta; dentro del CRM (`suave`) cae por encima de la pantalla
+ * con menos copos, más pequeños y tenues para no estorbar la lectura. Nunca recibe clics.
+ */
+export function Nieve({ suave = false }: { suave?: boolean }) {
   const navidad = useNavidad();
   if (!navidad) return null;
   return (
-    <div aria-hidden className="nieve pointer-events-none fixed inset-0 overflow-hidden">
-      {Array.from({ length: 36 }, (_, i) => {
+    // Dentro del CRM: sobre el contenido, pero debajo de las luces, menús, paneles y ventanas (z-10 en adelante).
+    <div aria-hidden className={clsx("nieve pointer-events-none fixed inset-0 overflow-hidden", suave && "z-[5]")}>
+      {Array.from({ length: suave ? 24 : 36 }, (_, i) => {
         // Posiciones y ritmos fijos (derivados del índice) para que se vea repartida sin usar azar.
-        const tam = 4 + ((i * 7) % 5);
-        const dur = 9 + ((i * 11) % 9);
+        const tam = suave ? 3 + ((i * 7) % 4) : 4 + ((i * 7) % 5);
+        const dur = (suave ? 13 : 9) + ((i * 11) % 9);
+        const opacidad = suave ? 0.3 + ((i * 3) % 4) / 10 : 0.45 + ((i * 3) % 5) / 10;
         return (
           <span
             key={i}
             className="copo"
-            style={{ left: `${(i * 37) % 100}%`, width: tam, height: tam, animationDuration: `${dur}s`, animationDelay: `-${(i * 5) % dur}s`, opacity: 0.45 + ((i * 3) % 5) / 10 }}
+            style={{ left: `${(i * 37) % 100}%`, width: tam, height: tam, animationDuration: `${dur}s`, animationDelay: `-${(i * 5) % dur}s`, opacity: opacidad }}
           />
         );
       })}
