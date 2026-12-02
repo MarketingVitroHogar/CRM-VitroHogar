@@ -36,7 +36,7 @@ export function CelebracionVenta() {
               <i key={i} style={{ "--angulo": `${(360 / 22) * i}deg`, "--lejos": `${90 + ((i * 17) % 60)}px`, background: COLORES[i % COLORES.length] } as React.CSSProperties} />
             ))}
           </span>
-          <Casita pose="celebra" animacion="brincar" className="h-40 sm:h-52" />
+          <Casita pose="celebra" animacion="brincar" className="h-36 sm:h-44" />
           <div className="mt-2 max-w-[16rem] rounded-xl border border-slate-200 bg-white px-4 py-2 text-center shadow-lg">
             <p className="text-sm font-bold text-brand">
               <span aria-hidden>🎉 </span>¡Venta registrada!
