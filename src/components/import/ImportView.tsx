@@ -1,5 +1,6 @@
 "use client";
 
+import { Cargando } from "@/components/gimmick/Cargando";
 import { useState } from "react";
 import type { Sucursal } from "@prisma/client";
 import type { PreviewResult } from "@/lib/excelImport/parseWorkbook";
@@ -124,7 +125,7 @@ export function ImportView() {
         />
       </div>
 
-      {loading && <p className="text-sm text-slate-500">Procesando…</p>}
+      {loading && <Cargando texto="Revisando tu archivo…" />}
       {error && <p className="text-sm text-red-600">{error}</p>}
 
       {sheetNames && sheetNames.length > 1 && !preview && (

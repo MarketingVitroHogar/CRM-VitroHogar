@@ -7,7 +7,7 @@ import type { Role, Sucursal } from "@prisma/client";
  * Para anunciar un cambio: agrega la entrada ARRIBA de la lista con una `v` nueva (mayor que las anteriores,
  * p. ej. "2026-11-22") y sube NOVEDADES_VERSION a ese mismo valor. No hay nada más que tocar.
  */
-export const NOVEDADES_VERSION = "2026-11-28";
+export const NOVEDADES_VERSION = "2026-12-02";
 
 /**
  * `roles`: solo para esos perfiles. `sucursales`: solo para los gerentes de esas sucursales (p. ej. un asesor nuevo en una
@@ -16,6 +16,13 @@ export const NOVEDADES_VERSION = "2026-11-28";
 export type Novedad = { icono: string; titulo: string; texto: string; v: string; roles?: Role[]; sucursales?: Sucursal[] };
 
 export const NOVEDADES: Novedad[] = [
+  {
+    icono: "🏠",
+    titulo: "La casita te acompaña en el CRM",
+    v: "2026-12-02",
+    texto:
+      "Al registrar una venta ahora te dice qué número de venta del mes es. Además la verás caminando mientras una pantalla carga, buscando con su lupa cuando no hay resultados y asomándose con estas Novedades.",
+  },
   {
     icono: "📊",
     titulo: "Tus resultados y tu Inicio, más claros",

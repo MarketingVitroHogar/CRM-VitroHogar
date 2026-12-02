@@ -67,7 +67,7 @@ export function LeadsKanban({
     setLeads((prev) => prev.map((l) => (l.id === lead.id ? { ...l, estado: target, ...(typeof extra.asesor === "string" ? { asesor: extra.asesor } : {}) } : l))); // se ve al instante
     try {
       await patchLead(lead.id, { estado: target, ...extra });
-      if (target === "VENTA") celebrarVenta(lead.nombre);
+      if (target === "VENTA") celebrarVenta(lead.nombre, lead.id);
       toast(`${lead.nombre} → ${ESTADO_LABELS[target]}`);
       await reload();
     } catch (e) {

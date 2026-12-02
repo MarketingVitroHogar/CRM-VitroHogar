@@ -236,7 +236,10 @@ export function LeadForm({
       }
 
       // La casita celebra solo cuando el lead pasa a Venta (no al editar una venta ya registrada).
-      if (values.estado === "VENTA" && lead?.estado !== "VENTA") celebrarVenta(lead?.nombre ?? values.nombre);
+      if (values.estado === "VENTA" && lead?.estado !== "VENTA") {
+        const id: string | undefined = lead?.id ?? (await res.json().catch(() => null))?.lead?.id;
+        celebrarVenta(lead?.nombre ?? values.nombre, id);
+      }
 
       if (onSaved) {
         // Dentro del panel: se actualiza la lista de Leads (sola) y el panel se cierra.

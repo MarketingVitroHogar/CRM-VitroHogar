@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import clsx from "clsx";
 import type { Role, Sucursal } from "@prisma/client";
 import { Modal } from "@/components/ui/Modal";
+import { EstadoVacio } from "@/components/ui/EstadoVacio";
+import { Cargando } from "@/components/gimmick/Cargando";
 import { useToast } from "@/components/ui/Toast";
 import { useRouter } from "next/navigation";
 import { SUCURSALES, SUCURSAL_LABELS } from "@/lib/catalogs";
@@ -310,7 +312,7 @@ export function UsersView() {
         </div>
       </div>
 
-      {loading && <p className="py-6 text-center text-sm text-slate-400">Cargando…</p>}
+      {loading && <Cargando />}
 
       {/* Coordinación */}
       {!loading && coords.length > 0 && !busqueda && (
@@ -441,7 +443,7 @@ export function UsersView() {
             </section>
           );
         })}
-        {!loading && visibles.length === 0 && <p className="py-6 text-center text-sm text-slate-400">Ninguna sucursal, asesor o usuario coincide con “{q}”.</p>}
+        {!loading && visibles.length === 0 && <EstadoVacio icono="buscar" titulo={`Nada coincide con “${q}”`} texto="Ninguna sucursal, asesor o usuario se llama así. Revisa cómo está escrito." />}
       </div>
 
       <p className="mt-4 text-xs leading-relaxed text-slate-500">

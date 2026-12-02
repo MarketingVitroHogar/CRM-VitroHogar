@@ -19,6 +19,7 @@ import { VISTA_STORAGE_KEY, type LeadsVista } from "@/lib/kanban";
 import { PERIODO_POR_DEFECTO, PERIODOS_EXTRA, PERIODOS_RAPIDOS, periodoDeUrl, rangoDe, textoRango } from "@/lib/periodos";
 import { FiltrosActivos, type FiltroChip } from "./FiltrosActivos";
 import { EstadoVacio } from "@/components/ui/EstadoVacio";
+import { Cargando } from "@/components/gimmick/Cargando";
 import type { LeadDTO } from "@/lib/types";
 
 const LEADS_PER_PAGE = 15; // lista y tarjetas
@@ -346,8 +347,10 @@ export function LeadsView({ role }: { role: Role }) {
       )}
 
       <p className="text-sm text-slate-500" aria-live="polite">
-        {loading ? "Cargando…" : `${leads.length} lead${leads.length === 1 ? "" : "s"} encontrado${leads.length === 1 ? "" : "s"}`}
+        {loading ? "\u00a0" : `${leads.length} lead${leads.length === 1 ? "" : "s"} encontrado${leads.length === 1 ? "" : "s"}`}
       </p>
+
+      {loading && <Cargando texto="Cargando leads…" />}
 
       {error && <p className="text-sm text-red-600">{error}</p>}
 

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Modal } from "@/components/ui/Modal";
+import { CasitaAsomada } from "@/components/gimmick/CasitaAsomada";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { useToast } from "@/components/ui/Toast";
 import type { Role, Sucursal } from "@prisma/client";
@@ -113,7 +114,13 @@ export function AccountSecurity({ passwordChanged, role, username, sucursal }: {
 
   return (
     <>
-      <Modal open={!!novedades} onClose={closeNovedades} title="Novedades del CRM" icon="✨">
+      <Modal
+        open={!!novedades}
+        onClose={closeNovedades}
+        title="Novedades del CRM"
+        icon="✨"
+        adorno={<CasitaAsomada mensaje="¡Mira! 👀" className="-mb-5" casitaClassName="h-32" globoClassName="bottom-14" />}
+      >
         <p className="mb-3 text-sm text-slate-600">{novedades?.todas ? "Esto es lo nuevo que ya puedes usar:" : "Esto es lo nuevo desde tu última visita:"}</p>
         <ul className="flex flex-col gap-3">
           {(novedades?.lista ?? []).map((n) => (

@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import clsx from "clsx";
 import { Logo } from "@/components/ui/Logo";
-import { Casita } from "@/components/gimmick/Casita";
+import { CasitaAsomada } from "@/components/gimmick/CasitaAsomada";
 import { ConGorro, FelicesFiestas, LucesNavidad, Nieve } from "@/components/navidad/Navidad";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { signIn } from "next-auth/react";
@@ -29,7 +28,6 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [saluda, setSaluda] = useState(false); // el «¡Hola!» sale cuando la casita ya está en pantalla
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -64,17 +62,7 @@ export default function LoginPage() {
       <Nieve />
       <div className="relative w-full max-w-sm">
         {/* La casita sale de detrás de la tarjeta y saluda. La tarjeta va encima (z-10) y la oculta mientras sube. */}
-        <div className="pointer-events-none relative z-0 -mb-6 flex justify-center md:-mb-8">
-          <Casita pose="saludo" animacion="asomar" alAparecer={() => setSaluda(true)} className="h-36 md:h-44" />
-          <span
-            className={clsx(
-              "absolute bottom-16 right-0 whitespace-nowrap rounded-2xl border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 shadow-sm md:bottom-20",
-              saluda ? "casita-globo" : "invisible",
-            )}
-          >
-            ¡Hola!<span aria-hidden> 👋</span>
-          </span>
-        </div>
+        <CasitaAsomada mensaje="¡Hola! 👋" className="-mb-6 md:-mb-8" casitaClassName="h-36 md:h-44" globoClassName="bottom-16 md:bottom-20" />
       <div className="relative z-10 w-full rounded-xl border border-slate-200 border-t-4 border-t-brand bg-white p-8 shadow-sm">
         <LucesNavidad className="absolute inset-x-2 top-0" />
         <ConGorro className="mx-auto mb-3 mt-1.5 w-64 max-w-full">

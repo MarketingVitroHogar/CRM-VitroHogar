@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { Role } from "@prisma/client";
 import { SidePanel } from "@/components/ui/SidePanel";
 import { LeadForm } from "./LeadForm";
+import { Cargando } from "@/components/gimmick/Cargando";
 import type { LeadDTO } from "@/lib/types";
 
 /**
@@ -53,7 +54,7 @@ export function EditLeadPanel({
             {error}
           </p>
         ) : !lead ? (
-          <p className="py-8 text-center text-sm text-slate-500">Cargando…</p>
+          <Cargando texto="Abriendo el lead…" />
         ) : (
           <LeadForm
             key={lead.id}

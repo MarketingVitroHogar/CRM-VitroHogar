@@ -7,14 +7,16 @@ import { useTemporada } from "@/components/navidad/Navidad";
 import type { Temporada } from "@/lib/temporada";
 
 /**
- * La casita de Vitro Hogar. Cada pose es un SVG vectorial (public/gimmick) que trae su propia animación: camina y
- * saluda, festeja agitando los brazos o se ríe. Hay una versión por temporada, con su gorro. Es decorativa: no recibe
+ * La casita de Vitro Hogar. Cada pose es un SVG vectorial (public/gimmick) que trae su propia animación: entra y
+ * saluda, festeja agitando los brazos, se ríe, camina o busca con su lupa. Hay una versión por temporada, con su gorro. Es decorativa: no recibe
  * clics, los lectores la ignoran y se queda quieta si el equipo pide "reducir movimiento".
  */
 const POSES = {
   saludo: { w: 448, h: 436 },
   celebra: { w: 460, h: 436 },
   contenta: { w: 326, h: 485 },
+  camina: { w: 398, h: 446 },
+  busca: { w: 384, h: 446 },
 } as const;
 
 export type PoseCasita = keyof typeof POSES;

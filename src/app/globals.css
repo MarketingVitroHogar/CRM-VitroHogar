@@ -267,6 +267,17 @@ html.dark .nieve .copo {
   0% { opacity: 0; transform: scale(0.4); }
   100% { opacity: 1; transform: none; }
 }
+/* «Cargando»: la casita aparece solo si la espera se nota */
+.cargando-casita {
+  animation: cargando-aparece 0.25s 0.35s ease-out both;
+}
+@keyframes cargando-aparece {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.casita-globo-ya {
+  animation: casita-globo 0.45s ease-out both;
+}
 .casita-brincar {
   animation: casita-brincar 0.9s ease-in-out infinite;
   transform-origin: bottom center;
@@ -278,12 +289,12 @@ html.dark .nieve .copo {
   82% { transform: translateY(-4px) scale(0.97, 1.04); }
 }
 .celebracion {
-  animation: celebracion 4.5s ease both;
+  animation: celebracion 5.5s ease both;
 }
 @keyframes celebracion {
   0% { opacity: 0; transform: translateY(60px) scale(0.6); }
   9% { opacity: 1; transform: translateY(0) scale(1.05); }
-  14%, 88% { opacity: 1; transform: none; }
+  12%, 90% { opacity: 1; transform: none; }
   100% { opacity: 0; transform: translateY(30px); }
 }
 .celebracion-confeti {
@@ -305,6 +316,6 @@ html.dark .nieve .copo {
   100% { opacity: 0; transform: rotate(var(--angulo)) translateY(calc(-1 * var(--lejos))) rotate(420deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .casita-asoma, .casita-globo, .casita-brincar, .celebracion { animation: none; }
+  .casita-asoma, .casita-globo, .casita-globo-ya, .casita-brincar, .celebracion { animation: none; }
   .celebracion-confeti { display: none; }
 }

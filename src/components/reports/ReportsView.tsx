@@ -11,6 +11,7 @@ import { SucursalBreakdownTable, type SucursalRow } from "./SucursalBreakdownTab
 import { TendenciaChart } from "@/components/charts/TendenciaChart";
 import { BarrasH } from "@/components/charts/BarrasH";
 import { EstadoVacio } from "@/components/ui/EstadoVacio";
+import { Cargando } from "@/components/gimmick/Cargando";
 
 type Metrics = {
   totalLeads: number;
@@ -97,7 +98,18 @@ export function ReportsView({ role }: { role: Role }) {
       <PeriodoFilter value={periodo} onChange={setPeriodo} />
 
       {error && <p className="text-sm text-red-600">No se pudo cargar el reporte. Intenta de nuevo.</p>}
-      {loading && !data && <Skeleton />}
+      {loading && !data && (
+        <>
+          <Cargando texto="Preparando tu reporte…" className="!py-2" />
+          <Skeleton />
+        </>
+      )}
+      {/* Al cambiar de periodo: camina flotando sobre las cifras anteriores */}
+      {loading && data && (
+        <div className="pointer-events-none fixed inset-x-0 top-1/3 z-30 flex justify-center">
+          <Cargando texto="Actualizando…" className="rounded-2xl border border-slate-200 bg-white px-6 !py-3 shadow-lg" />
+        </div>
+      )}
 
       {data && m && (
         <div className={loading ? "flex flex-col gap-6 opacity-60 transition" : "flex flex-col gap-6 transition"}>

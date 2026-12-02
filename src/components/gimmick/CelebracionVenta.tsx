@@ -2,28 +2,38 @@
 
 import { useEffect, useState } from "react";
 import { useTemporada } from "@/components/navidad/Navidad";
-import { VENTA_EVENT } from "@/lib/celebracion";
+import { VENTA_EVENT, type VentaRegistrada } from "@/lib/celebracion";
 import { Casita, rutaCasita } from "./Casita";
 
-const DURACION = 4500;
+const DURACION = 5500;
 const COLORES = ["#d60f27", "#f2c14e", "#1f9d55", "#2f80ed"];
 
 /** Al registrar una venta, la casita salta unos segundos en una esquina. No tapa botones: los clics la atraviesan. */
 export function CelebracionVenta() {
-  const [venta, setVenta] = useState<{ nombre: string; n: number } | null>(null);
+  const [venta, setVenta] = useState<{ nombre: string; n: number; frase: string | null } | null>(null);
 
   const temporada = useTemporada();
 
-  // Se descarga de antemano para que aparezca al instante cuando se registre la venta.
+  // Se descargan de antemano para que aparezcan al instante: al registrar una venta y mientras algo carga.
   useEffect(() => {
     new window.Image().src = rutaCasita("celebra", temporada);
+    new window.Image().src = rutaCasita("camina", temporada);
   }, [temporada]);
 
   useEffect(() => {
     let n = 0;
     function on(e: Event) {
-      const nombre = (e as CustomEvent<{ nombre?: string }>).detail?.nombre ?? "";
-      setVenta({ nombre, n: ++n });
+      const { nombre = "", leadId } = (e as CustomEvent<VentaRegistrada>).detail ?? {};
+      const turno = ++n;
+      setVenta({ nombre, n: turno, frase: null });
+      if (!leadId) return;
+      // El número de venta del mes llega un instante después; si falla, la celebración sale igual sin él.
+      fetch(`/api/leads/${leadId}/venta-del-mes`, { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (typeof data?.frase === "string") setVenta((v) => (v && v.n === turno ? { ...v, frase: data.frase } : v));
+        })
+        .catch(() => {});
     }
     window.addEventListener(VENTA_EVENT, on);
     return () => window.removeEventListener(VENTA_EVENT, on);
@@ -50,6 +60,7 @@ export function CelebracionVenta() {
               <span aria-hidden>🎉 </span>¡Venta registrada!
             </p>
             {venta.nombre && <p className="truncate text-xs text-slate-600">{venta.nombre}</p>}
+            {venta.frase && <p className="casita-globo-ya mt-1 text-sm font-semibold text-slate-800">⭐ {venta.frase}</p>}
           </div>
         </div>
       )}
