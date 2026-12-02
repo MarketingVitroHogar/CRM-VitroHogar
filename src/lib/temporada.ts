@@ -1,8 +1,7 @@
 import { mexicoTodayAsUTCDate } from "./dateOnly";
 
-/** Temporada navideña (solo estética): del 1 de diciembre al 7 de enero, hora de México. Se activa y se quita sola cada año. */
+/** Temporada navideña (solo estética): del 1 al 27 de diciembre, hora de México. Se activa y se quita sola cada año. */
 export function esNavidad(ahora: Date = new Date()): boolean {
   const hoy = mexicoTodayAsUTCDate(ahora);
-  const mes = hoy.getUTCMonth(); // 0 = enero, 11 = diciembre
-  return mes === 11 || (mes === 0 && hoy.getUTCDate() <= 7);
+  return hoy.getUTCMonth() === 11 && hoy.getUTCDate() <= 27; // 11 = diciembre
 }
