@@ -187,7 +187,7 @@ html.dark .logo-claro {
   }
 }
 
-/* ================= ADORNOS NAVIDEÑOS (solo estética; ver src/components/navidad) ================= */
+/* ============ ADORNOS DE TEMPORADA: Navidad y Año Nuevo (solo estética; ver src/components/navidad) ============ */
 .luces-navidad .foco {
   animation: luz-parpadeo 1.8s ease-in-out infinite;
 }
@@ -211,6 +211,38 @@ html.dark .nieve .copo {
   0% { transform: translate3d(0, 0, 0); }
   50% { transform: translate3d(18px, 52vh, 0); }
   100% { transform: translate3d(-6px, 106vh, 0); }
+}
+/* Año Nuevo: confeti que cae girando */
+.nieve .confeti {
+  position: absolute;
+  top: -20px;
+  border-radius: 1px;
+  animation-name: confeti-caer;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes confeti-caer {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(-16px, 52vh, 0) rotate(380deg); }
+  100% { transform: translate3d(8px, 106vh, 0) rotate(760deg); }
+}
+/* Año Nuevo: fuegos artificiales del inicio de sesión */
+.nieve .fuego {
+  position: absolute;
+}
+.nieve .fuego i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  opacity: 0;
+  animation: fuego-estalla 4.2s ease-out infinite;
+}
+@keyframes fuego-estalla {
+  0% { opacity: 0; transform: rotate(var(--angulo)) translateY(0) scale(1); }
+  6% { opacity: 1; }
+  40% { opacity: 0; transform: rotate(var(--angulo)) translateY(-70px) scale(0.5); }
+  100% { opacity: 0; transform: rotate(var(--angulo)) translateY(-70px) scale(0.5); }
 }
 @media (prefers-reduced-motion: reduce) {
   .luces-navidad .foco { animation: none; }
