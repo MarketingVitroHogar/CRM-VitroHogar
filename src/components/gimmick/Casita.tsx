@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import clsx from "clsx";
 import { useTemporada } from "@/components/navidad/Navidad";
@@ -23,16 +23,34 @@ export const rutaCasita = (pose: PoseCasita, temporada: Temporada | null) => `/g
 
 const sinCambios = () => () => {};
 
-export function Casita({ pose, animacion, className }: { pose: PoseCasita; animacion?: "brincar" | "entrar"; className?: string }) {
+type Props = { pose: PoseCasita; animacion?: "brincar" | "asomar"; alAparecer?: () => void; className?: string };
+
+export function Casita({ pose, animacion, alAparecer, className }: Props) {
   const { w, h } = POSES[pose];
   const temporada = useTemporada();
   // La temporada solo se conoce en el navegador: se espera a saberla para no descargar primero la casita sin gorro.
   const enNavegador = useSyncExternalStore(sinCambios, () => true, () => false);
+  // «asomar» arranca hasta que el dibujo ya cargó; si no, en una conexión lenta la salida pasaría sin verse.
+  const [cargada, setCargada] = useState(false);
   return (
     // La altura la da `className` (p. ej. h-24); el ancho sale de la proporción del dibujo.
-    <div aria-hidden className={clsx("pointer-events-none select-none", animacion === "entrar" && "casita-entrar", className)}>
+    <div aria-hidden className={clsx("pointer-events-none select-none", animacion === "asomar" && (cargada ? "casita-asoma" : "invisible"), className)}>
       <div className={clsx("h-full", animacion === "brincar" && "casita-brincar")} style={{ aspectRatio: `${w} / ${h}` }}>
-        {enNavegador && <Image src={rutaCasita(pose, temporada)} alt="" width={w} height={h} unoptimized loading="eager" className="h-full w-full" />}
+        {enNavegador && (
+          <Image
+            src={rutaCasita(pose, temporada)}
+            alt=""
+            width={w}
+            height={h}
+            unoptimized
+            loading="eager"
+            onLoad={() => {
+              setCargada(true);
+              alAparecer?.();
+            }}
+            className="h-full w-full"
+          />
+        )}
       </div>
     </div>
   );

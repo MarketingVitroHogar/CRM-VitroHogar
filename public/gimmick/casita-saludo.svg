@@ -4,7 +4,7 @@
 .paso1{animation:paso .34s ease-in-out 5}
 .paso2{animation:paso .34s .17s ease-in-out 5}
 @keyframes paso{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-.saluda{animation:saluda 3.6s .4s ease-in-out infinite}
+.saluda{animation:saluda 3.6s 1.7s ease-in-out infinite}
 @keyframes saluda{0%,62%,100%{transform:rotate(0deg)}8%{transform:rotate(9deg)}18%{transform:rotate(-12deg)}28%{transform:rotate(9deg)}38%{transform:rotate(-12deg)}48%{transform:rotate(7deg)}}
 .aviso{animation:aviso 3.2s ease-in-out infinite}
 @keyframes aviso{0%,40%,100%{transform:scale(0)}50%{transform:scale(1.25)}58%,90%{transform:scale(1)}}
