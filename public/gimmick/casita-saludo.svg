@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="82 52 412 412" width="412" height="412"><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="82 32 412 432" width="412" height="432"><style>
 .torso{animation:respira 2.8s ease-in-out infinite}
 @keyframes respira{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .paso1{animation:paso .34s ease-in-out 5}

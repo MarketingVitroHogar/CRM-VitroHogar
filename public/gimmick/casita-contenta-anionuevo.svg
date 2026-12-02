@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="128 20 326 465" width="326" height="465"><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="128 0 326 485" width="326" height="485"><style>
 .risa{animation:risa 3s ease-in-out infinite}
 @keyframes risa{0%,48%,100%{transform:rotate(0deg) scale(1,1)}55%{transform:rotate(-2.2deg) scale(1.015,.98)}62%{transform:rotate(2.2deg) scale(.99,1.015)}69%{transform:rotate(-1.8deg) scale(1.015,.98)}76%{transform:rotate(1.4deg) scale(.995,1.008)}84%{transform:rotate(0deg) scale(1,1)}}
 .borla{animation:borla 2.4s ease-in-out infinite}
