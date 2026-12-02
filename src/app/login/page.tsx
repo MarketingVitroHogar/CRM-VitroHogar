@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Logo } from "@/components/ui/Logo";
+import { Casita } from "@/components/gimmick/Casita";
 import { ConGorro, FelicesFiestas, LucesNavidad, Nieve } from "@/components/navidad/Navidad";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { signIn } from "next-auth/react";
@@ -59,7 +60,15 @@ export default function LoginPage() {
   return (
     <div className="flex flex-1 items-center justify-center bg-slate-50 px-4 py-12">
       <Nieve />
-      <div className="relative w-full max-w-sm rounded-xl border border-slate-200 border-t-4 border-t-brand bg-white p-8 shadow-sm">
+      <div className="relative w-full max-w-sm">
+        {/* La casita saluda: arriba de la tarjeta en celular; a un lado en pantallas anchas */}
+        <div className="pointer-events-none relative mb-2 flex items-end justify-center gap-2 md:absolute md:bottom-0 md:right-full md:mb-0 md:mr-3 md:flex-col md:items-center">
+          <span className="casita-globo order-2 mb-8 whitespace-nowrap rounded-2xl border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 shadow-sm md:order-1 md:mb-5">
+            ¡Hola!<span aria-hidden> 👋</span>
+          </span>
+          <Casita pose="saludo" animacion="entrar" className="order-1 h-24 md:order-2 md:h-40" />
+        </div>
+      <div className="relative w-full rounded-xl border border-slate-200 border-t-4 border-t-brand bg-white p-8 shadow-sm">
         <LucesNavidad className="absolute inset-x-2 top-0" />
         <ConGorro className="mx-auto mb-3 mt-1.5 w-64 max-w-full">
           <Logo alt="Vitro Hogar — Pisos, Azulejos, Baños" className="h-auto w-full" />
@@ -110,6 +119,7 @@ export default function LoginPage() {
             {loading ? "Entrando..." : "Entrar"}
           </button>
         </form>
+      </div>
       </div>
     </div>
   );

@@ -14,6 +14,7 @@ import {
   ESTADOS_HISTORICOS,
 } from "@/lib/catalogs";
 import { useAsesoresFor } from "@/components/AsesoresProvider";
+import { celebrarVenta } from "@/lib/celebracion";
 import { responsableOptionsFor, defaultResponsableFor } from "@/lib/leadPolicy";
 import { puedeAsignarAsesor } from "@/lib/asignacion";
 import { formatDateOnly } from "@/lib/dateOnly";
@@ -233,6 +234,9 @@ export function LeadForm({
         setSubmitting(false);
         return;
       }
+
+      // La casita celebra solo cuando el lead pasa a Venta (no al editar una venta ya registrada).
+      if (values.estado === "VENTA" && lead?.estado !== "VENTA") celebrarVenta(lead?.nombre ?? values.nombre);
 
       if (onSaved) {
         // Dentro del panel: se actualiza la lista de Leads (sola) y el panel se cierra.

@@ -248,3 +248,67 @@ html.dark .nieve .copo {
   .luces-navidad .foco { animation: none; }
   .nieve { display: none; }
 }
+
+/* ================= LA CASITA DE VITRO HOGAR (solo estética; ver src/components/gimmick) ================= */
+.casita-flotar {
+  animation: casita-flotar 3.4s ease-in-out infinite;
+}
+@keyframes casita-flotar {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(-1.2deg); }
+}
+.casita-entrar {
+  animation: casita-entrar 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes casita-entrar {
+  0% { opacity: 0; transform: translateY(40px) scale(0.5) rotate(-12deg); }
+  100% { opacity: 1; transform: none; }
+}
+.casita-globo {
+  animation: casita-globo 0.5s 0.8s ease-out both;
+}
+@keyframes casita-globo {
+  0% { opacity: 0; transform: scale(0.4); }
+  100% { opacity: 1; transform: none; }
+}
+.casita-brincar {
+  animation: casita-brincar 0.9s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+@keyframes casita-brincar {
+  0%, 100% { transform: translateY(0) scale(1.07, 0.92); }
+  18% { transform: translateY(-4px) scale(0.96, 1.05); }
+  50% { transform: translateY(-30px) scale(1, 1) rotate(3deg); }
+  82% { transform: translateY(-4px) scale(0.97, 1.04); }
+}
+.celebracion {
+  animation: celebracion 4.5s ease both;
+}
+@keyframes celebracion {
+  0% { opacity: 0; transform: translateY(60px) scale(0.6); }
+  9% { opacity: 1; transform: translateY(0) scale(1.05); }
+  14%, 88% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(30px); }
+}
+.celebracion-confeti {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+}
+.celebracion-confeti i {
+  position: absolute;
+  width: 6px;
+  height: 11px;
+  border-radius: 1px;
+  opacity: 0;
+  animation: celebracion-confeti 1.5s ease-out 2;
+}
+@keyframes celebracion-confeti {
+  0% { opacity: 1; transform: rotate(var(--angulo)) translateY(0) rotate(0deg); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--angulo)) translateY(calc(-1 * var(--lejos))) rotate(420deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .casita-flotar, .casita-entrar, .casita-globo, .casita-brincar, .celebracion { animation: none; }
+  .celebracion-confeti { display: none; }
+}

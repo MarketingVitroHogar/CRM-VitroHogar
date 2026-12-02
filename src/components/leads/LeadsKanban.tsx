@@ -10,6 +10,7 @@ import { Modal } from "@/components/ui/Modal";
 import { useToast } from "@/components/ui/Toast";
 import { FUENTE_LABELS, SUCURSAL_LABELS, ESTADO_LABELS, GERENTE_ALLOWED_ESTADOS } from "@/lib/catalogs";
 import { useAsesoresFor } from "@/components/AsesoresProvider";
+import { celebrarVenta } from "@/lib/celebracion";
 import { puedeAsignarAsesor } from "@/lib/asignacion";
 import { KANBAN_COLUMNS, columnOf } from "@/lib/kanban";
 import { isOverdue } from "@/lib/leadPolicy";
@@ -66,6 +67,7 @@ export function LeadsKanban({
     setLeads((prev) => prev.map((l) => (l.id === lead.id ? { ...l, estado: target, ...(typeof extra.asesor === "string" ? { asesor: extra.asesor } : {}) } : l))); // se ve al instante
     try {
       await patchLead(lead.id, { estado: target, ...extra });
+      if (target === "VENTA") celebrarVenta(lead.nombre);
       toast(`${lead.nombre} → ${ESTADO_LABELS[target]}`);
       await reload();
     } catch (e) {
