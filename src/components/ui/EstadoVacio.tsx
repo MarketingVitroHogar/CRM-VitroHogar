@@ -22,7 +22,7 @@ export function EstadoVacio({
     <div className={clsx("flex flex-col items-center text-center", compact ? "gap-1 py-4" : "gap-1.5 py-10")}>
       {/* "ok" = no hay pendientes: la casita lo celebra */}
       {icono === "ok" ? (
-        <Casita pose="contenta" className={compact ? "mt-2 h-16" : "mt-3 h-28"} />
+        <Casita pose="contenta" className={compact ? "mt-3 h-16" : "mt-6 h-28"} />
       ) : (
       <span className="relative">
         <span aria-hidden className={clsx("grid place-items-center rounded-full bg-slate-100", compact ? "h-9 w-9 text-lg" : "h-12 w-12 text-2xl")}>

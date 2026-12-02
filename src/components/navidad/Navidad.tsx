@@ -73,23 +73,6 @@ export function ConGorro({ children, className }: { children: React.ReactNode; c
   );
 }
 
-/** Dónde va el gorro de la temporada sobre el techo de la casita, según la pose (en % de la imagen). */
-const GORRO_EN_CASITA = {
-  saludo: { navidad: { left: "40%", top: "-16%", width: "36%" }, anionuevo: { left: "46%", top: "-16%", width: "22%" } },
-  celebra: { navidad: { left: "39%", top: "-14%", width: "32%" }, anionuevo: { left: "45%", top: "-14%", width: "20%" } },
-  contenta: { navidad: { left: "34%", top: "-18%", width: "50%" }, anionuevo: { left: "43%", top: "-17%", width: "30%" } },
-} as const;
-
-export function SombreroCasita({ pose }: { pose: keyof typeof GORRO_EN_CASITA }) {
-  const temporada = useTemporada();
-  if (!temporada) return null;
-  return (
-    <span className="pointer-events-none absolute block -rotate-[8deg]" style={GORRO_EN_CASITA[pose][temporada]}>
-      {temporada === "navidad" ? <Gorro className="block h-auto w-full" /> : <GorroFiesta className="block h-auto w-full" />}
-    </span>
-  );
-}
-
 const COLORES = ["#e11d2e", "#f6b417", "#1f9d55", "#2f80ed"];
 const COLORES_FIESTA = ["#f2c14e", "#d4a017", "#d60f27", "#9aa7bd"]; // dorados, rojo de la marca y plata
 
