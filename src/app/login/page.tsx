@@ -66,7 +66,7 @@ export default function LoginPage() {
           <span className="casita-globo order-2 mb-8 whitespace-nowrap rounded-2xl border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 shadow-sm md:order-1 md:mb-10">
             ¡Hola!<span aria-hidden> 👋</span>
           </span>
-          <Casita pose="saludo" animacion="entrar" className="order-1 h-24 md:order-2 md:h-40" />
+          <Casita pose="saludo" animacion="entrar" className="order-1 h-28 md:order-2 md:h-48" />
         </div>
       <div className="relative w-full rounded-xl border border-slate-200 border-t-4 border-t-brand bg-white p-8 shadow-sm">
         <LucesNavidad className="absolute inset-x-2 top-0" />
