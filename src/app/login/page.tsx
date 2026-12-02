@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Logo } from "@/components/ui/Logo";
+import { ConGorro, FelicesFiestas, LucesNavidad, Nieve } from "@/components/navidad/Navidad";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -57,9 +58,14 @@ export default function LoginPage() {
 
   return (
     <div className="flex flex-1 items-center justify-center bg-slate-50 px-4 py-12">
-      <div className="w-full max-w-sm rounded-xl border border-slate-200 border-t-4 border-t-brand bg-white p-8 shadow-sm">
-        <Logo alt="Vitro Hogar — Pisos, Azulejos, Baños" className="mx-auto mb-3 h-auto w-64 max-w-full" />
+      <Nieve />
+      <div className="relative w-full max-w-sm rounded-xl border border-slate-200 border-t-4 border-t-brand bg-white p-8 shadow-sm">
+        <LucesNavidad className="absolute inset-x-2 top-0" />
+        <ConGorro className="mx-auto mb-3 mt-1.5 w-64 max-w-full">
+          <Logo alt="Vitro Hogar — Pisos, Azulejos, Baños" className="h-auto w-full" />
+        </ConGorro>
         <h1 className="mb-6 text-center text-sm font-medium text-slate-500">CRM de seguimiento de leads</h1>
+        <FelicesFiestas className="-mt-4 mb-5 text-center" />
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FelicesFiestas } from "@/components/navidad/Navidad";
 import { redirect } from "next/navigation";
 import clsx from "clsx";
 import { getServerSession } from "next-auth";
@@ -131,6 +132,7 @@ export default async function InicioPage() {
             {fecha} · {coord ? "Todas las sucursales" : esAsesor ? `${asesor ?? "Asesor"} · ${SUCURSAL_LABELS[sucursal!]}` : `Sucursal ${SUCURSAL_LABELS[sucursal!]}`}
           </p>
           <p className="text-xs text-slate-400">Solo se muestran los leads de {mes} (el mes en curso).</p>
+          <FelicesFiestas className="mt-1" />
         </div>
         {coord && (
           <Link href="/leads?nuevo=1" className="rounded-md bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-dark">

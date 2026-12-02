@@ -186,3 +186,33 @@ html.dark .logo-claro {
     height: 1.25rem;
   }
 }
+
+/* ================= ADORNOS NAVIDEÑOS (solo estética; ver src/components/navidad) ================= */
+.luces-navidad .foco {
+  animation: luz-parpadeo 1.8s ease-in-out infinite;
+}
+@keyframes luz-parpadeo {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.nieve .copo {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: #9fbbe0; /* en modo claro, un azul suave para que se note sobre fondo blanco */
+  animation-name: nieve-caer;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+html.dark .nieve .copo {
+  background: #ffffff;
+}
+@keyframes nieve-caer {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(18px, 52vh, 0); }
+  100% { transform: translate3d(-6px, 106vh, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .luces-navidad .foco { animation: none; }
+  .nieve { display: none; }
+}

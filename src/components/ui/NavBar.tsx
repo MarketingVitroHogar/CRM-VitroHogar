@@ -11,6 +11,7 @@ import { openChangePassword } from "@/lib/accountEvents";
 import { openNovedades } from "@/lib/novedades";
 import { AvisosBell } from "@/components/avisos/AvisosBell";
 import { ThemeToggle, useTema } from "@/components/ui/ThemeToggle";
+import { ConGorro, LucesNavidad } from "@/components/navidad/Navidad";
 
 const LINKS = [
   { href: "/inicio", label: "Inicio", roles: ["coord", "gerente", "asesor"] },
@@ -123,10 +124,13 @@ export function NavBar({
   const tema = useTema();
 
   return (
-    <header className="border-b-2 border-brand bg-white">
+    <header className="relative border-b-2 border-brand bg-white">
+      <LucesNavidad className="absolute inset-x-0 top-full z-10" />
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <Logo alt="Vitro Hogar" className="h-8 w-auto sm:h-9" />
+          <ConGorro className="shrink-0">
+            <Logo alt="Vitro Hogar" className="h-8 w-auto sm:h-9" />
+          </ConGorro>
           <div className="border-l border-slate-200 pl-3">
             <p className="text-xs font-semibold text-slate-900">CRM</p>
             <p className="text-xs text-slate-500">{subtitle}</p>
