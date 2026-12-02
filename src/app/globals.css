@@ -187,7 +187,7 @@ html.dark .logo-claro {
   }
 }
 
-/* ============ ADORNOS DE TEMPORADA: Navidad y Año Nuevo (solo estética; ver src/components/navidad) ============ */
+/* ============ ADORNOS DE TEMPORADA (solo estética; ver src/components/navidad) ============ */
 .luces-navidad .foco {
   animation: luz-parpadeo 1.8s ease-in-out infinite;
 }
@@ -226,7 +226,27 @@ html.dark .nieve .copo {
   50% { transform: translate3d(-16px, 52vh, 0) rotate(380deg); }
   100% { transform: translate3d(8px, 106vh, 0) rotate(760deg); }
 }
-/* Año Nuevo: fuegos artificiales del inicio de sesión */
+/* 14 de febrero: corazones que caen meciéndose */
+.nieve .amorcito {
+  position: absolute;
+  top: -20px;
+  animation-name: nieve-caer;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.nieve .amorcito svg {
+  display: block;
+}
+/* Día de Muertos: pétalos de cempasúchil que caen girando */
+.nieve .petalo {
+  position: absolute;
+  top: -20px;
+  border-radius: 60% 40% 60% 40%;
+  animation-name: confeti-caer;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+/* Fuegos artificiales del inicio de sesión (Año Nuevo y mes patrio) */
 .nieve .fuego {
   position: absolute;
 }
