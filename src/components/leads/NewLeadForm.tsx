@@ -10,6 +10,7 @@ import { formatDateOnly } from "@/lib/dateOnly";
 import { formatTelefono, soloDigitos, telefonoValido } from "@/lib/telefono";
 import { useToast } from "@/components/ui/Toast";
 import { LEADS_CHANGED_EVENT } from "./AsignarDialog";
+import { avisarLeadCargado } from "@/lib/captura";
 
 type Dup = { id: string; nombre: string; telefono: string; sucursal: Sucursal; estado: string; fecha: string };
 
@@ -131,6 +132,7 @@ export function NewLeadForm({
         /* ignorar */
       }
       const guardado = nombre.trim();
+      avisarLeadCargado(data?.lead?.id); // la casita acompaña en algunos momentos de la captura
       if (otro) {
         if (onSaved) onSaved(guardado, sucursal, true);
         else toast(`✓ Lead guardado: ${guardado} · ${SUCURSAL_LABELS[sucursal]}`);
@@ -305,6 +307,7 @@ export function NewLeadForm({
 
       {/* Acciones: quedan a la vista en celular */}
       <div
+        data-acciones-lead // la casita de captura se coloca arriba de estos botones en celular
         className={
           panel
             ? "sticky bottom-0 -mx-4 flex flex-wrap gap-2 border-t border-slate-200 bg-white px-4 py-3"

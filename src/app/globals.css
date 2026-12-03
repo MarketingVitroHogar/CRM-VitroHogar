@@ -298,6 +298,16 @@ html.dark .nieve .copo {
 .casita-globo-ya {
   animation: casita-globo 0.45s ease-out both;
 }
+/* Compañera de captura: sube desde abajo, se queda un momento y se va (la duración la pone el componente) */
+.captura {
+  animation: captura 4s ease both;
+}
+@keyframes captura {
+  0% { transform: translateY(110%); animation-timing-function: cubic-bezier(0.34, 1.45, 0.64, 1); }
+  14% { transform: translateY(0); }
+  86% { transform: translateY(0); animation-timing-function: ease-in; }
+  100% { transform: translateY(115%); }
+}
 .casita-brincar {
   animation: casita-brincar 0.9s ease-in-out infinite;
   transform-origin: bottom center;
@@ -336,6 +346,6 @@ html.dark .nieve .copo {
   100% { opacity: 0; transform: rotate(var(--angulo)) translateY(calc(-1 * var(--lejos))) rotate(420deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .casita-asoma, .casita-globo, .casita-globo-ya, .casita-brincar, .celebracion { animation: none; }
+  .casita-asoma, .casita-globo, .casita-globo-ya, .casita-brincar, .celebracion, .captura { animation: none; }
   .celebracion-confeti { display: none; }
 }
